@@ -47,6 +47,11 @@ export default class TopicThumbnailService extends Service {
   }
 
   @computed("router.currentRouteName")
+  get isPrivateMessagesRoute() {
+    return this.router?.currentRouteName?.match(/^userPrivateMessages\./);
+  }
+
+  @computed("router.currentRouteName")
   get isDocsRoute() {
     return this.router?.currentRouteName?.match(/^docs\./);
   }
@@ -67,11 +72,17 @@ export default class TopicThumbnailService extends Service {
     "router.currentRoute.metadata.customThumbnailMode",
     "isTopicListRoute",
     "isTopicRoute",
-    "isDocsRoute"
+    "isDocsRoute",
+    "isPrivateMessagesRoute"
   )
   get displayMode() {
     if (this.router?.currentRoute?.metadata?.customThumbnailMode) {
       return this.router?.currentRoute?.metadata?.customThumbnailMode;
+    }
+    if (this.isPrivateMessagesRoute) {
+      // Message lists are conversations, and a thumbnail card hides who the
+      // other participants are, so never apply a thumbnail layout here.
+      return "none";
     }
     if (minimalGridCategories.includes(this.viewingCategoryId)) {
       return "minimal-grid";
