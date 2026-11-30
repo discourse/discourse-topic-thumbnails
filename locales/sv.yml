@@ -5,3 +5,22 @@
 # https://translate.discourse.org/
 
 sv:
+  theme_metadata:
+    description: Temakomponent som lägger till miniatyrbilder i ämneslistor. Du kan aktivera den globalt eller per kategori
+    settings:
+      default_thumbnail_mode: Vilket visningsläge för miniatyrbilder ska användas som standard?
+      docs_thumbnail_mode: Om insticksmodulen Discourse Docs är aktiverad, vilket visningsläge ska användas för ämnen i dokumentationen?
+      blog_style_categories: Visningsläget blog-style används i dessa kategorier. Det visar textutdrag från ämnen om de har aktiverats i ett tema eller en temakomponent.
+      minimal_grid_categories: Visningsläget minimal-grid används i dessa kategorier
+      grid_categories: Visningsläget grid används i dessa kategorier
+      masonry_categories: Visningsläget masonry används i dessa kategorier
+      list_categories: Visningsläget list används i dessa kategorier
+      minimal_grid_tags: Visningsläget minimal-grid används för dessa taggar
+      grid_tags: Visningsläget grid används för dessa taggar
+      masonry_tags: Visningsläget masonry används för dessa taggar
+      list_tags: Visningsläget list används för dessa taggar
+      suggested_topics_mode: Vilket visningsläge för miniatyrbilder ska användas för föreslagna ämnen? Lämna tomt om det ska följa inställningen ”enable outside topic lists”.
+      enable_outside_topic_lists: Aktivera miniatyrbilder på sidor utan ämneslistor (t.ex. användaraktivitet, privata meddelanden och föreslagna ämnen)
+      placeholder_icon: Ikon som visas för ämnen utan miniatyrbilder
+      mobile_thumbnails: Aktivera miniatyrbilder på mobila enheter
+      list_thumbnail_size: Basstorlek för miniatyrbilder i visningsläget list
