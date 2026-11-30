@@ -35,4 +35,22 @@ RSpec.describe "Topic Thumbnails" do
 
     expect(page).to have_css(".topic-list-item.masonry-0")
   end
+
+  context "with enable_outside_topic_lists" do
+    fab!(:other_user, :user)
+    fab!(:private_message) { Fabricate(:private_message_topic, user: other_user, recipient: user) }
+
+    before do
+      theme.update_setting(:enable_outside_topic_lists, true)
+      theme.save!
+    end
+
+    it "does not render thumbnails on private message lists" do
+      visit "/u/#{user.username}/messages"
+
+      expect(page).to have_css(".topic-list-item", count: 1)
+      expect(page).to have_no_css(".topic-list-thumbnail")
+      expect(page).to have_no_css(".topic-list[class*='topic-thumbnails-']")
+    end
+  end
 end
